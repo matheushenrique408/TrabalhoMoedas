@@ -218,111 +218,154 @@ export default function HomeScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F5F6FA' },
-  centered: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-  scrollContent: { paddingBottom: 100 },
+  container: {
+    flex: 1,
+    backgroundColor: '#F3F4F6'
+  },
+
+  centered: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+
+  scrollContent: {
+    paddingBottom: 110
+  },
 
   headerBackground: {
-    backgroundColor: '#2B3A67',
-    paddingTop: 60,
-    paddingBottom: 70,
-    borderBottomLeftRadius: 35,
-    borderBottomRightRadius: 35,
+    backgroundColor: '#1F2937',
+    paddingTop: 65,
+    paddingBottom: 55,
     alignItems: 'center',
   },
 
   headerTitle: {
-    fontSize: 28,
-    fontWeight: 'bold',
-    color: '#FFF',
+    fontSize: 26,
+    fontWeight: '600',
+    color: '#F9FAFB',
+    letterSpacing: 0.4,
     textAlign: 'center'
   },
 
   headerTitlePro: {
     fontStyle: 'italic',
-    color: '#FFB870'
+    color: '#cc3e16'
   },
 
   updateCard: {
-    backgroundColor: '#FFF',
-    marginHorizontal: 20,
-    marginTop: -40,
-    padding: 20,
-    borderRadius: 15,
-    alignItems: 'center',
-    elevation: 5,
+    backgroundColor: '#FFFFFF',
+    marginHorizontal: 16,
+    marginTop: -30,
+    padding: 16,
+    borderWidth: 1,
+    borderColor: '#E5E7EB',
+    alignItems: 'center'
   },
 
-  updateTitle: { fontSize: 18, fontWeight: 'bold', color: '#333' },
-  updateSubtitle: { fontSize: 12, color: '#888', marginTop: 5 },
+  updateTitle: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#111827'
+  },
 
-  cardsContainer: { padding: 20 },
+  updateSubtitle: {
+    fontSize: 11,
+    color: '#6B7280',
+    marginTop: 3
+  },
+
+  cardsContainer: {
+    padding: 16
+  },
 
   currencyCard: {
     flexDirection: 'row',
-    backgroundColor: '#FFF',
-    padding: 20,
-    borderRadius: 15,
-    alignItems: 'center',
-    marginBottom: 15,
-    elevation: 3,
+    backgroundColor: '#FFFFFF',
+    padding: 14,
+    borderWidth: 1,
+    borderColor: '#E5E7EB',
+    marginBottom: 10,
+    alignItems: 'center'
   },
 
   flagsContainer: {
-    width: 45,
-    height: 45,
-    marginRight: 10,
+    width: 40,
+    height: 40,
+    marginRight: 12,
     position: 'relative'
   },
 
   flagTopImg: {
-    width: 26,
-    height: 18,
+    width: 22,
+    height: 15,
     position: 'absolute',
     top: 0,
-    left: 0,
-    borderRadius: 3
+    left: 0
   },
 
   flagBottomImg: {
-    width: 26,
-    height: 18,
+    width: 22,
+    height: 15,
     position: 'absolute',
     bottom: 0,
-    right: 0,
-    borderRadius: 3
+    right: 0
   },
 
   noFlag: {
-    fontSize: 18,
+    fontSize: 16,
+    color: '#9CA3AF',
     textAlign: 'center'
   },
 
-  currencyInfo: { flex: 1 },
-  currencyCode: { fontSize: 16, fontWeight: 'bold', color: '#333' },
-  currencyName: { fontSize: 12, color: '#888', marginTop: 2 },
+  currencyInfo: {
+    flex: 1
+  },
 
-  valueInfo: { alignItems: 'flex-end' },
-  currencyValue: { fontSize: 18, fontWeight: 'bold', color: '#333' },
+  currencyCode: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#111827'
+  },
 
-  percentage: {
-    fontSize: 12,
-    fontWeight: 'bold',
+  currencyName: {
+    fontSize: 11,
+    color: '#6B7280',
     marginTop: 2
   },
 
+  valueInfo: {
+    alignItems: 'flex-end'
+  },
+
+  currencyValue: {
+    fontSize: 15,
+    fontWeight: '600',
+    color: '#111827'
+  },
+
+  percentage: {
+    fontSize: 11,
+    fontWeight: '700',
+    marginTop: 4,
+    paddingVertical: 2,
+    paddingHorizontal: 6,
+    borderRadius: 4,
+    overflow: 'hidden'
+  },
+
   updateButton: {
-    backgroundColor: '#529B88',
-    padding: 16,
-    borderRadius: 25,
+    backgroundColor: '#111827',
+    padding: 13,
     alignItems: 'center',
-    marginTop: 10,
+    marginTop: 10
   },
 
   updateButtonText: {
-    color: '#FFF',
-    fontSize: 16,
-    fontWeight: 'bold'
+    color: '#F9FAFB',
+    fontSize: 13,
+    fontWeight: '600',
+    letterSpacing: 0.3
   },
 
   bottomNav: {
@@ -331,16 +374,38 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     flexDirection: 'row',
-    backgroundColor: '#FFF',
-    paddingVertical: 15,
+    backgroundColor: '#FFFFFF',
+    paddingVertical: 12,
     borderTopWidth: 1,
-    borderColor: '#EEE',
-    justifyContent: 'space-around',
+    borderColor: '#E5E7EB',
+    justifyContent: 'space-around'
   },
 
-  navItem: { alignItems: 'center' },
-  navIconActive: { fontSize: 20, color: '#2B3A67', fontWeight: 'bold' },
-  navTextActive: { fontSize: 12, color: '#2B3A67', fontWeight: 'bold', marginTop: 4 },
-  navIcon: { fontSize: 20, color: '#888' },
-  navText: { fontSize: 12, color: '#888', marginTop: 4 }
+  navItem: {
+    alignItems: 'center'
+  },
+
+  navIconActive: {
+    fontSize: 18,
+    color: '#111827',
+    fontWeight: '700'
+  },
+
+  navTextActive: {
+    fontSize: 10,
+    color: '#111827',
+    fontWeight: '600',
+    marginTop: 2
+  },
+
+  navIcon: {
+    fontSize: 18,
+    color: '#9CA3AF'
+  },
+
+  navText: {
+    fontSize: 10,
+    color: '#9CA3AF',
+    marginTop: 2
+  }
 });
