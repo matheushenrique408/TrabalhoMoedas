@@ -2,12 +2,13 @@ import { initializeApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
 
 const firebaseConfig = {
-  apiKey: "AIzaSyA6rx2urIlMrMv1JRR4MM8RVQJ-7zxkS9k",
-  authDomain: "cotacao-moedas-3f2b0.firebaseapp.com",
-  projectId: "cotacao-moedas-3f2b0",
-  storageBucket: "cotacao-moedas-3f2b0.firebasestorage.app",
-  messagingSenderId: "672933574953",
-  appId: "1:672933574953:web:d17f040fc0d6a4fa02df38"
+  apiKey: "AIzaSyA_YWVePANhXZpJyqBuBD2nB87-9jPzi-Q",
+  authDomain: "cotacao-de-moedas-27213.firebaseapp.com",
+  projectId: "cotacao-de-moedas-27213",
+  storageBucket: "cotacao-de-moedas-27213.firebasestorage.app",
+  messagingSenderId: "43165635352",
+  appId: "1:43165635352:web:36b1203ce7bf168a85c46d",
+  measurementId: "G-HGH4469J41"
 };
 
 const app = initializeApp(firebaseConfig);
