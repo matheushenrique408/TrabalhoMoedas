@@ -11,23 +11,55 @@ export default function HomeScreen({ navigation }) {
   const [loading, setLoading] = useState(true);
   const [lastUpdate, setLastUpdate] = useState('');
 
+  // moedas com país/unidade reconhecida
   const currencyToCountry = {
-  USD: 'us',
-  EUR: 'eu',
-  GBP: 'gb',
-  ARS: 'ar',
-  CAD: 'ca',
-  AUD: 'au',
-  JPY: 'jp',
-  CHF: 'ch',
-  CNY: 'cn',
-  MXN: 'mx'
-};
+    USD: 'us',
+    EUR: 'eu',
+    GBP: 'gb',
+    ARS: 'ar',
+    CAD: 'ca',
+    AUD: 'au',
+    JPY: 'jp',
+    CHF: 'ch',
+    CNY: 'cn',
+    MXN: 'mx',
+    BRL: 'br',
+    NZD: 'nz',
+    ZAR: 'za',
+    SEK: 'se',
+    NOK: 'no',
+    DKK: 'dk',
+    RUB: 'ru',
+    INR: 'in',
+    KRW: 'kr',
+    SGD: 'sg',
+    HKD: 'hk',
+    TRY: 'tr',
+    ILS: 'il',
+    PLN: 'pl',
+    THB: 'th',
+    AED: 'ae',
+    CLP: 'cl',
+    COP: 'co',
+    PYG: 'py',
+    UYU: 'uy',
+    PEN: 'pe',
+    VES: 've',
 
+    // sem país (ativos)
+    BTC: null,
+    ETH: null,
+    XRP: null,
+    LTC: null,
+    XAU: null,
+    XAG: null
+  };
+
+  // pega bandeira se existir
   const getFlagUrl = (code) => {
-  const country = currencyToCountry[code];
-  return country ? `https://flagcdn.com/w40/${country}.png` : null;
-};
+    const country = currencyToCountry[code];
+    return country ? `https://flagcdn.com/w40/${country}.png` : null;
+  };
 
   const fetchCotacoes = async () => {
     setLoading(true);
@@ -36,8 +68,7 @@ export default function HomeScreen({ navigation }) {
       const data = await response.json();
 
       const lista = Object.values(data)
-        .filter(item => item.codein === 'BRL')
-        .filter(item => currencyToCountry[item.code]); // só moedas de países
+        .filter(item => item.codein === 'BRL'); // mantém tudo vs BRL
 
       setCotacoes(lista);
 
@@ -107,41 +138,57 @@ export default function HomeScreen({ navigation }) {
         {/* CARDS */}
         <View style={styles.cardsContainer}>
 
-          {cotacoes.map((item, index) => (
-            <View key={index} style={styles.currencyCard}>
+          {cotacoes.map((item, index) => {
+            const flagUrl = getFlagUrl(item.code);
+            const hasFlag = flagUrl !== null;
 
-              <View style={styles.flagsContainer}>
-  <Image
-    source={{ uri: getFlagUrl(item.code) }}
-    style={styles.flagTopImg}
-  />
+            return (
+              <View key={index} style={styles.currencyCard}>
 
-  <Image
-    source={{ uri: 'https://flagcdn.com/w40/br.png' }}
-    style={styles.flagBottomImg}
-  />
-</View>
+                {/* BANDEIRAS */}
+                <View style={styles.flagsContainer}>
 
-              <View style={styles.currencyInfo}>
-                <Text style={styles.currencyCode}>
-                  {item.code} / BRL
-                </Text>
-                <Text style={styles.currencyName}>
-                  {item.name}
-                </Text>
+                  {/* origem */}
+                  {hasFlag ? (
+                    <Image
+                      source={{ uri: flagUrl }}
+                      style={styles.flagTopImg}
+                    />
+                  ) : (
+                    <Text style={styles.noFlag}>❔</Text>
+                  )}
+
+                  {/* BRL sempre */}
+                  <Image
+                    source={{ uri: getFlagUrl('BRL') }}
+                    style={styles.flagBottomImg}
+                  />
+
+                </View>
+
+                {/* INFO */}
+                <View style={styles.currencyInfo}>
+                  <Text style={styles.currencyCode}>
+                    {item.code} / BRL
+                  </Text>
+                  <Text style={styles.currencyName}>
+                    {item.name}
+                  </Text>
+                </View>
+
+                {/* VALOR */}
+                <View style={styles.valueInfo}>
+                  <Text style={styles.currencyValue}>
+                    R$ {parseFloat(item.bid).toFixed(2)}
+                  </Text>
+                  {renderPercentage(item.pctChange)}
+                </View>
+
               </View>
+            );
+          })}
 
-              <View style={styles.valueInfo}>
-                <Text style={styles.currencyValue}>
-                  R$ {parseFloat(item.bid).toFixed(2)}
-                </Text>
-                {renderPercentage(item.pctChange)}
-              </View>
-
-            </View>
-          ))}
-
-          {/* BOTÃO ATUALIZAR */}
+          {/* BOTÃO */}
           <TouchableOpacity
             style={styles.updateButton}
             onPress={fetchCotacoes}
@@ -154,7 +201,7 @@ export default function HomeScreen({ navigation }) {
         </View>
       </ScrollView>
 
-      {/* NAV BAR */}
+      {/* NAV */}
       <View style={styles.bottomNav}>
         <TouchableOpacity style={styles.navItem}>
           <Text style={styles.navIconActive}>$</Text>
@@ -169,7 +216,6 @@ export default function HomeScreen({ navigation }) {
     </SafeAreaView>
   );
 }
-
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#F5F6FA' },
@@ -235,7 +281,6 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: 0,
     left: 0,
-    zIndex: 2,
     borderRadius: 3
   },
 
@@ -245,8 +290,12 @@ const styles = StyleSheet.create({
     position: 'absolute',
     bottom: 0,
     right: 0,
-    zIndex: 1,
     borderRadius: 3
+  },
+
+  noFlag: {
+    fontSize: 18,
+    textAlign: 'center'
   },
 
   currencyInfo: { flex: 1 },
